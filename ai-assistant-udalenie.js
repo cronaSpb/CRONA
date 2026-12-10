@@ -5,9 +5,8 @@ class AIAssistant {
         // Определяем режим работы: локально (file://) или через сервер
         this.isLocalMode = window.location.protocol === 'file:';
         
-        // API ключ используется только в локальном режиме (file://)
-        // В серверном режиме ключ хранится в api.php
-        this.OPENROUTER_API_KEY = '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';
+        this.SITE_CHAT_URL = typeof AI_CONFIG !== 'undefined' && AI_CONFIG.SITE_CHAT_URL ? AI_CONFIG.SITE_CHAT_URL : '';
+        this.OPENROUTER_API_KEY = typeof AI_CONFIG !== 'undefined' && AI_CONFIG.OPENROUTER_API_KEY ? AI_CONFIG.OPENROUTER_API_KEY : '';
         
         // Настройки модели OpenRouter
         this.MODEL = 'anthropic/claude-3.5-haiku';
@@ -241,9 +240,34 @@ class AIAssistant {
     async getAIResponse() {
         if (this.isLocalMode) {
             return await this.getAIResponseDirect();
-        } else {
-            return await this.getAIResponseProxy();
         }
+        return await this.getAIResponseSiteChat();
+    }
+
+    async getAIResponseSiteChat() {
+        if (!this.SITE_CHAT_URL) {
+            throw new Error('Не задан SITE_CHAT_URL в config.js');
+        }
+
+        const response = await fetch(this.SITE_CHAT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                system: this.SYSTEM_PROMPT,
+                messages: this.messages.slice(-10)
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        if (!data.reply) {
+            throw new Error('Некорректный ответ от API');
+        }
+
+        return data.reply;
     }
 
     async getAIResponseDirect() {
