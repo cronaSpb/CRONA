@@ -1,8 +1,8 @@
 // Универсальный ИИ-ассистент CRONA_AI для всех страниц cronа-spb.com
 class AIAssistant {
     constructor() {
-        // Временно всегда используем прямой режим для тестирования
-        this.isLocalMode = true;
+        this.isLocalMode = window.location.protocol === 'file:';
+        this.SITE_CHAT_URL = typeof AI_CONFIG !== 'undefined' && AI_CONFIG.SITE_CHAT_URL ? AI_CONFIG.SITE_CHAT_URL : '';
         // Загружаем конфигурацию из config.js (защищен .gitignore)
         this.OPENROUTER_API_KEY = typeof AI_CONFIG !== 'undefined' ? AI_CONFIG.OPENROUTER_API_KEY : '';
         this.MODEL = typeof AI_CONFIG !== 'undefined' ? AI_CONFIG.MODEL : 'anthropic/claude-3.5-haiku';
@@ -214,9 +214,34 @@ class AIAssistant {
     async getAIResponse() {
         if (this.isLocalMode) {
             return await this.getAIResponseDirect();
-        } else {
-            return await this.getAIResponseProxy();
         }
+        return await this.getAIResponseSiteChat();
+    }
+
+    async getAIResponseSiteChat() {
+        if (!this.SITE_CHAT_URL) {
+            throw new Error('Не задан SITE_CHAT_URL в config.js');
+        }
+
+        const response = await fetch(this.SITE_CHAT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                system: this.SYSTEM_PROMPT,
+                messages: this.messages.slice(-10)
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        if (!data.reply) {
+            throw new Error('Некорректный ответ от API');
+        }
+
+        return data.reply;
     }
 
     async getAIResponseDirect() {
