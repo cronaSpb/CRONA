@@ -1831,10 +1831,12 @@ footer .aria-label ul li {
 
     .ai-chat-container {
         position: fixed;
-        bottom: 70px;
+        bottom: 80px;
         right: 10px;
         left: 10px;
         width: auto;
-        height: calc(100vh - 100px);
+        height: 500px;
+        max-height: calc(100vh - 160px);
+        max-height: calc(100dvh - 100px);
     }
 }

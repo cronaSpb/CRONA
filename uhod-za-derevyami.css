@@ -24,6 +24,7 @@ div{
 
  header {
  	background: url(img/vott-winter.jpg) no-repeat center top / cover;
+ 	display: flow-root;
  }
 
  .container {
@@ -34,6 +35,7 @@ div{
 
 .blak {
 	background: rgba(0,0,0,.2);
+	display: flow-root;
 }
 
 .logo { margin-top: 51px;
