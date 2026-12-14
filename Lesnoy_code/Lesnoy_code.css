@@ -2459,6 +2459,12 @@ body header .contact .button:hover,
     display: none;
 }
 
+@media (min-width: 1241px) {
+    .whiteP-group {
+        display: contents;
+    }
+}
+
 @media (max-width: 1240px) {
     body,
     header {
