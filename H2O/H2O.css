@@ -1295,7 +1295,7 @@ header nav {
     padding: 10px;
     padding-right: 140px;
     overflow: visible;
-    width: 499px;
+    width: 100%;
     height: 420px;
     background-color: #ffffff;
 }
@@ -1304,7 +1304,7 @@ header nav {
     padding: 10px;
     padding-right: 140px;
     overflow: visible;
-    width: 499px;
+    width: 100%;
     height: 420px;
     background-color: #ffffff;
 }
@@ -1313,7 +1313,7 @@ header nav {
     padding: 10px;
     padding-right: 140px;
     overflow: visible;
-    width: 499px;
+    width: 100%;
     height: 420px;
     background-color: #ffffff;
 }
@@ -1322,7 +1322,7 @@ header nav {
     padding: 10px;
     padding-right: 10px;
     overflow: visible;
-    width: 499px;
+    width: 100%;
     height: auto;
     background-color: #ffffff;
 }
@@ -1331,7 +1331,7 @@ header nav {
     padding: 10px;
     padding-right: 10px;
     overflow: visible;
-    width: 499px;
+    width: 100%;
     height: auto;
     background-color: #ffffff;
 }
@@ -1340,7 +1340,7 @@ header nav {
     padding: 10px;
     padding-right: 10px;
     overflow: visible;
-    width: 499px;
+    width: 100%;
     height: auto;
     background-color: #ffffff;
 }
