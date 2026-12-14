@@ -1868,3 +1868,11 @@ footer .menu li:nth-child(3) {
 	unicode-range: U+0000-00FF, U+2000-206F;
 }
 
+
+
+/* Рукописный шрифт на мобильных (как на странице Лесной код) */
+@media (max-width: 900px) {
+	body {
+		font-family: Bradley Hand, cursive;
+	}
+}

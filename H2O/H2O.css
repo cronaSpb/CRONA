@@ -1840,3 +1840,10 @@ footer .aria-label ul li {
         max-height: calc(100dvh - 100px);
     }
 }
+
+/* Рукописный шрифт на мобильных (как на странице Лесной код) */
+@media (max-width: 900px) {
+	body {
+		font-family: Bradley Hand, cursive;
+	}
+}

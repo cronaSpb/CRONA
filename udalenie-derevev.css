@@ -1639,3 +1639,11 @@ footer[role="contentinfo"] .container {
     }
 }
 
+
+
+/* Рукописный шрифт на мобильных (как на странице Лесной код) */
+@media (max-width: 900px) {
+	body {
+		font-family: Bradley Hand, cursive;
+	}
+}
