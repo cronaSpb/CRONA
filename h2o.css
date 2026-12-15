@@ -1847,3 +1847,16 @@ footer .aria-label ul li {
 		font-family: Bradley Hand, cursive;
 	}
 }
+
+/* Модальные окна: снимаем инлайн-ограничение высоты (70vh из h2o.js),
+   чтобы футер с предупреждением не вылезал за зелёную рамку.
+   Высота всё равно ограничена: у .mod-body своё max-height 50vh с прокруткой. */
+.mod_click0 .mod-wrapper0,
+.mod_click1 .mod-wrapper1,
+.mod_click2 .mod-wrapper2,
+.mod_click3 .mod-wrapper3,
+.mod_click4 .mod-wrapper4,
+.mod_click5 .mod-wrapper5,
+.mod_click6 .mod-wrapper6 {
+	max-height: none !important;
+}
